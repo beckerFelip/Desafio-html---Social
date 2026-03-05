@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meu perfil!</title>
+    <style>
+      @keyframes cores-do-ceu {
+        0% {background-color: #0a0a18;} /* Azul escuro */
+        50% {
+          background-color: #130924;
+        } /* Azul acinzentado */
+        100% {
+          background-color: #0b1026;
+        }
+      }
+      body {
+        background: #05070a;
+        overflow: hidden;
+        height: 100vh;
+      }
+
+      /* O ROTEIRO: Cintilar (Mudar opacidade e tamanho) */
+      @keyframes cintilar {
+        0%,
+        100% {opacity: 0.2;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.2);
+        }
+      }
+
+      .estrelas {
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        position: absolute;
+
+        /* MULTI-SOMBRAS: Criando várias estrelas com uma div */
+        /* Sintaxe: x y cor, x y cor, ... */
+        box-shadow: 10vw 20vh white, 25vw 50vh white, 70vw 10vh white,
+          85vw 80vh white, 40vw 15vh #ddd, 60vw 60vh #eee, 15vw 85vh white,
+          90vw 30vh #ccc, 5vw 40vh white;
+
+        /* MOTOR: Roda infinito, suave e alterna a ida e volta */
+        animation: cintilar 4s infinite ease-in-out alternate;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 90px;
+        height: 90vh;
+        background-color: #000000;
+        margin-top: 60px;
+        animation: cores-do-ceu 15s ease infinite;
+        /* Nome | Duração | Tipo de transição | Repetição */
+      }
+      .lua {
+        width: 100px;
+        height: 100px;
+        background: white;
+        border-radius: 50%;
+
+        /* Aqui conectamos o nome do @keyframes ao elemento */
+        animation-name: pulo-da-lua;
+        animation-duration: 3s;
+        animation-iteration-count: infinite; /* Para não parar nunca */
+      }
+      #eu {
+        width: 100px;
+        height: 100px;
+        border-radius: 50px;
+        display: flex;
+        justify-content: center;
+        margin-left: 65px;
+        margin-top: 15px;
+      }
+      #perfil {
+        background-color: #1c1c1c;
+        padding: 20px;
+        border-radius: 15px;
+        align-items: center;
+        justify-content: center;
+        display: flexbox;
+        margin: 50px;
+        gap: 15px;
+        flex-direction: column;
+        margin-top: 90px;
+      }
+      #nome {
+        font-size: 25px;
+        justify-content: center;
+        display: flex;
+        margin: 0;
+        padding: 3px;
+        font-family: 'Times New Roman', Times, serif;
+      }
+      #endereco {
+        justify-content: center;
+        color: greenyellow;
+        display: flex;
+        font-size: 18px;
+        opacity: 0.5;
+        margin-top: 0px;
+        height: 5vh;
+        margin: 0;
+        padding: 0;
+      }
+      .dev {
+        justify-content: center;
+        color: rgb(251, 252, 249);
+        display: flex;
+        font-size: 17px;
+        height: 3vh;
+        margin: 10px;
+        padding: 0;
+      }
+      .linkedin {
+        display: flex; /* Coloca os itens lado a lado */
+        align-items: center; /* Alinha verticalmente ao centro */
+        gap: 10px;
+        border-radius: 10px;
+        padding: 4px;
+        background-color: #477979;
+        margin-bottom: 12px; /* afasta uma linha da outra */
+      }
+      #linkedin {
+        align-items: center;
+        display: flex;
+        justify-content: left;
+        margin-left: 20px;
+        padding-left: 50px;
+        width: 30px;
+      }
+      #link1 {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        margin-left: 3px;
+        color: aliceblue;
+        transition: all 0.4s ease;
+      }
+      #link1:hover {
+        background-color: aqua;
+        box-shadow: 0 0 20px #5d0aee;
+        transform: scale(1.05);
+        letter-spacing: 2px;
+        cursor: pointer;
+      }
+      .git {
+        display: flex; /* Coloca os itens lado a lado */
+        align-items: center; /* Alinha verticalmente ao centro */
+        gap: 15px;
+        border-radius: 10px;
+        padding: 4px;
+        background-color: #477979;
+      }
+      #git {
+        align-items: center;
+        display: flex;
+        justify-content: left;
+        margin-left: 20px;
+        padding-left: 50px;
+        width: 30px;
+      }
+      #link2 {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        margin-left: 3px;
+        color: aliceblue;
+      }
+      .wpp {
+        display: flex; /* Coloca os itens lado a lado */
+        align-items: center; /* Alinha verticalmente ao centro */
+        gap: 15px;
+        border-radius: 10px;
+        padding: 4px;
+        background-color: #477979;
+        margin-bottom: 12px;
+        margin-top: 12px;
+      }
+      #whats {
+        align-items: center;
+        display: flex;
+        justify-content: left;
+        margin-left: 20px;
+        padding-left: 50px;
+        width: 30px;
+      }
+      #link3 {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        margin-left: 1px;
+        color: aliceblue;
+      }
+      .curriculo {
+        display: flex; /* Coloca os itens lado a lado */
+        align-items: center; /* Alinha verticalmente ao centro */
+        gap: 15px;
+        border-radius: 10px;
+        padding: 4px;
+        background-color: #477979;
+        margin-bottom: 12px;
+        margin-top: 12px;
+      }
+      #doc {
+        align-items: center;
+        display: flex;
+        justify-content: left;
+        margin-left: 20px;
+        padding-left: 50px;
+        width: 30px;
+      }
+      #link4 {
+        justify-content: center;
+        display: flex;
+        align-items: center;
+        margin-left: 1px;
+        color: aliceblue;
+      }
+      @keyframes balancarRobo {
+    0% { transform: rotate(-2deg); }
+    100% { transform: rotate(2deg); }
+  }
+
+  /* ROTEIRO 2: Piscar o olho */
+  @keyframes piscarOlho {
+    0%, 45%, 55%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.1); } /* Fecha o olho rapidamente */
+  }
+
+  .robo {
+    width: 100px;
+    height: 120px;
+    background: #bdc3c7;
+    border-radius: 15px 15px 5px 5px;
+    position: relative;
+    box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1);
+    
+    /* MOTOR 1: Balança o corpo inteiro */
+    animation: balancarRobo 1s infinite ease-in-out alternate;
+  }
+
+  /* O Olho */
+  .robo::before {
+    content: '';
+    position: absolute;
+    top: 30px; left: 35px;
+    width: 30px; height: 30px;
+    background: #e74c3c;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #e74c3c;
+    
+    /* MOTOR 2: Pisca de vez em quando */
+    animation: piscarOlho 4s infinite;
+  }
+    </style>
+  </head>
+  <body>
+    <div id="robo"></div>
+    <div id="estrelas"></div>
+    <div id="perfil">
+      <img id="eu" src="/social-links-profile-main/assets/images/eu.jpeg" />
+      <h1 id="nome">Felipe Becker</h1>
+      <p id="endereco">Blumenau-SC</p>
+      <p class="dev">Estudante de Front-end Developer</p>
+      <div class="linkedin">
+        <img
+          id="linkedin"
+          src="/social-links-profile-main/assets/images/linkedin.png"
+        />
+        <a id="link1" href="https://www.linkedin.com/in/felipe-becker-b369351a1"
+          >Linkedin</a
+        >
+      </div>
+      <div class="git">
+        <img
+          id="git"
+          src="/social-links-profile-main/assets/images/github.png"
+        />
+        <a id="link2" href="https://github.com/beckerFelip">GitHub</a>
+      </div>
+      <div class="wpp">
+        <img
+          id="whats"
+          src="/social-links-profile-main/assets/images/whatsapp.png"
+        />
+        <a id="link3" href="https://wa.me/5547988201691">Whatsapp</a>
+      </div>
+      <div class="curriculo">
+        <img id="doc" src="/social-links-profile-main/assets/images/doc.png" />
+        <a id="link4" href="/pdf/Becker.pdf" download="doc">Baixar Currículo</a>
+      </div>
+    </div>
+  </body>
+</html>
